@@ -5,5 +5,11 @@
       "maxDuration": 60,
       "includeFiles": "node_modules/pdfjs-dist/legacy/build/**"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "30 2 * * *"
+    }
+  ]
 }
