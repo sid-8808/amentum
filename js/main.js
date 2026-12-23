@@ -28,12 +28,25 @@ function pageFromPath(path){const m=String(path).match(/^\/([a-z]+)\/?$/);return
 // Ctrl/Cmd/Shift/middle-click keep the browser's open-in-new-tab behaviour.
 function navLink(e,page){
   if(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1))return true;
+  if(!document.getElementById('page-'+page))return true; // e.g. on a product page: load the real page
   go(page);return false;
 }
+// product pages (/shop/<slug>/) are separate HTML files built by scripts/build-pages.mjs
+const PRODUCT_SLUGS={'nalwa':'nalwa','chhatrapati':'chhatrapati','olympic-gold':'olympic-gold','black-panther':'black-panther','purple-white':'shakti-purple','shakti-red':'shakti-red','amentum-red':'amentum-red','gold-kids':'gold-kids','vayuj-400g':'vayuj-400g','vayuj-300g':'vayuj-300g'};
+const productUrl=id=>PRODUCT_SLUGS[id]?'/shop/'+PRODUCT_SLUGS[id]+'/':'';
+const onProductPage=()=>!!document.getElementById('page-product');
+// whole product card opens its page; controls inside it keep working
+document.addEventListener('click',e=>{
+  const card=e.target.closest('.prod-card[data-href]'); if(!card)return;
+  if(e.target.closest('a,button,select,option,input,label,textarea'))return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1){window.open(card.dataset.href,'_blank');return;}
+  location.href=card.dataset.href;
+});
 
 function go(page,opts){
   opts=opts||{};
   if(!PAGES.includes(page))page='home';
+  if(!document.getElementById('page-'+page)){location.href=pagePath(page);return;}
   if(!opts.fromHistory&&location.protocol!=='file:'&&location.pathname!==pagePath(page)){
     history.pushState({page},'',pagePath(page));
   }
@@ -50,11 +63,12 @@ function go(page,opts){
 }
 // open the page named in the address bar, and follow Back/Forward
 document.addEventListener('DOMContentLoaded',()=>{
+  if(onProductPage())return;
   const page=pageFromPath(location.pathname);
   if(location.protocol!=='file:')history.replaceState({page},'',pagePath(page)+location.search+location.hash);
   if(page!=='home')go(page,{fromHistory:true,instant:true});
 });
-window.addEventListener('popstate',e=>go((e.state&&e.state.page)||pageFromPath(location.pathname),{fromHistory:true}));
+window.addEventListener('popstate',e=>onProductPage()||go((e.state&&e.state.page)||pageFromPath(location.pathname),{fromHistory:true}));
 function toggleNav(){
   const l=document.querySelector('.nav-links');
   if(!l)return;
@@ -119,7 +133,26 @@ function updatePrice(productId, price){
   // swap the card photo when the chosen weight has its own image
   const sel=document.getElementById('vs-'+productId);
   const opt=sel&&sel.selectedOptions[0];
-  if(opt&&opt.dataset.img){const img=sel.closest('.prod-card').querySelector('.prod-img');if(img)img.src=opt.dataset.img;}
+  if(opt&&opt.dataset.img){
+    const wrap=sel.closest('.prod-card,.pd-wrap'),img=wrap&&wrap.querySelector('.prod-img');
+    if(img)img.src=opt.dataset.img;
+    if(wrap&&wrap.classList.contains('pd-wrap'))pdMarkThumb(opt.dataset.img);
+  }
+}
+/* ── PRODUCT PAGE (gallery + enquiry) ── */
+function pdMarkThumb(src){
+  document.querySelectorAll('.pd-thumb').forEach(t=>t.classList.toggle('on',t.dataset.src===src));
+}
+function pdShow(btn){
+  const img=document.querySelector('.pd-wrap .prod-img'); if(!img)return;
+  img.src=btn.dataset.src; pdMarkThumb(btn.dataset.src);
+}
+function pdEnquire(productId){
+  const w=document.querySelector('.pd-wrap'); if(!w)return;
+  const sel=document.getElementById('vs-'+productId);
+  const variant=sel?sel.selectedOptions[0].textContent.split('—')[0].trim():(w.dataset.variant||'');
+  const price=(document.getElementById('pp-'+productId)||{}).textContent||'';
+  waEnquiry(w.dataset.name+(variant?' ('+variant+')':''),price);
 }
 function getPrice(productId){
   const sel=document.getElementById('vs-'+productId);
@@ -211,7 +244,10 @@ function buyNow(productName, amountINR, productId){
     varSel.innerHTML = variants.map(v=>`<option value="${v.price}">${v.label}</option>`).join('');
     varWrap.style.display = '';
     // keep the weight the customer picked on the product card
-    const picked = variants.findIndex(v=>v.price===amountINR);
+    // match by the selected option's position first (two weights can share a price)
+    const cardSel = document.getElementById('vs-'+productId);
+    const byIdx = cardSel && cardSel.options.length===variants.length && variants[cardSel.selectedIndex] && variants[cardSel.selectedIndex].price===amountINR ? cardSel.selectedIndex : -1;
+    const picked = byIdx>=0 ? byIdx : variants.findIndex(v=>v.price===amountINR);
     varSel.selectedIndex = picked>=0 ? picked : 0;
     _baseAmount = variants[varSel.selectedIndex].price;
     if(pr) pr.textContent = '₹'+_baseAmount.toLocaleString('en-IN');
@@ -872,13 +908,15 @@ function buildProductCard(p){
 
   const imgStyle = p.imgbg ? `background:${p.imgbg}` : 'background:#f5f4f1';
 
-  return `<div class="prod-card" data-cat="${p.cat}">
+  const url = productUrl(p.id);
+  const imgTag = `<img class="prod-img" src="${p.img||''}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">`;
+  return `<div class="prod-card" data-cat="${p.cat}"${url?` data-href="${url}"`:''}>
     <div class="prod-img-wrap" style="${imgStyle}">
-      <img class="prod-img" src="${p.img||''}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+      ${url?`<a class="prod-link" href="${url}" aria-label="View details">${imgTag}</a>`:imgTag}
     </div>
     <div class="prod-meta">
       <div class="prod-series">${p.code||''} · ${p.cat} · ${p.flex||''} Flex ${certBadge}</div>
-      <div class="prod-name">${p.name}</div>
+      <div class="prod-name">${url?`<a href="${url}">${p.name}</a>`:p.name}</div>
       <div class="prod-desc">${p.desc||''}</div>
       ${variantHtml}
       <div class="prod-footer">
@@ -905,7 +943,8 @@ function cmsRenderHomeProducts(){
   grid.innerHTML = top3.map(p => {
     const price = p.variants?.[0]?.price || 0;
     const fromLabel = p.variants?.length > 1 ? 'from ' : '';
-    return `<div class="prod-card" onclick="go('shop')" style="cursor:pointer">
+    const url = productUrl(p.id) || '/shop/';
+    return `<div class="prod-card" data-href="${url}">
       <div class="prod-img-wrap" style="background:${p.imgbg||'#f5f4f1'}">
         <img class="prod-img" src="${p.img||''}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
       </div>
@@ -915,7 +954,7 @@ function cmsRenderHomeProducts(){
         <div class="prod-desc">${p.desc||''}</div>
         <div class="prod-footer">
           <span class="prod-price">${fromLabel}₹${price.toLocaleString('en-IN')}</span>
-          <button class="btn-buynow" onclick="event.stopPropagation();go('shop')">View in Shop →</button>
+          <a class="btn-buynow" href="${url}">View Details →</a>
         </div>
       </div>
     </div>`;

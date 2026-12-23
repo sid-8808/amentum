@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/css/style.css?v=833a6769"/>
+<link rel="stylesheet" href="/css/style.css?v=7755e64c"/>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
@@ -103,31 +103,31 @@
     </div>
     <div class="prod-grid" id="home-prod-grid">
       <!-- Home flagship cards: click-through only, no duplicate IDs -->
-      <div class="prod-card" onclick="go('shop')" style="cursor:pointer">
+      <div class="prod-card" data-href="/shop/nalwa/">
         <div class="prod-img-wrap" style="background:#dff4f6;padding:0"><img class="prod-img" src="/images/amentum-nalwa.jpg" alt="Amentum Blue Green - The Nalwa" loading="lazy" style="object-fit:cover"></div>
         <div class="prod-meta">
           <div class="prod-series">AM-BLGR · Competition · Low Flex <span class="wa-badge">WA Cert</span></div>
           <div class="prod-name">Amentum Blue Green - The Nalwa</div>
           <div class="prod-desc">Blue-Green · World Athletics Certified. Named after legendary warrior Haqiqat Rai Nalwa. Maximum hang time, precision steel tip.</div>
-          <div class="prod-footer"><span class="prod-price">from ₹18,000</span><button class="btn-buynow" onclick="event.stopPropagation();go('shop')">View in Shop →</button></div>
+          <div class="prod-footer"><span class="prod-price">from ₹18,000</span><a class="btn-buynow" href="/shop/nalwa/">View Details →</a></div>
         </div>
       </div>
-      <div class="prod-card" onclick="go('shop')" style="cursor:pointer">
+      <div class="prod-card" data-href="/shop/chhatrapati/">
         <div class="prod-img-wrap" style="background:#f7f7f9"><img class="prod-img" src="/images/amentum-chhatrapati.jpg" alt="Amentum Purple - The Chhatrapati" loading="lazy"></div>
         <div class="prod-meta">
           <div class="prod-series">AM-PUO · Competition · Low Flex <span class="wa-badge">WA Cert</span></div>
           <div class="prod-name">Amentum Purple - The Chhatrapati</div>
           <div class="prod-desc">Purple · Named after Chhatrapati Shivaji Maharaj. Low flex elite competition javelin for throwers targeting the 60–80m range.</div>
-          <div class="prod-footer"><span class="prod-price">from ₹16,250</span><button class="btn-buynow" onclick="event.stopPropagation();go('shop')">View in Shop →</button></div>
+          <div class="prod-footer"><span class="prod-price">from ₹16,250</span><a class="btn-buynow" href="/shop/chhatrapati/">View Details →</a></div>
         </div>
       </div>
-      <div class="prod-card" onclick="go('shop')" style="cursor:pointer">
+      <div class="prod-card" data-href="/shop/black-panther/">
         <div class="prod-img-wrap" style="background:#f0f0f0"><img class="prod-img" src="/images/Black_Panther.jpg" alt="Amentum Black Panther" loading="lazy"></div>
         <div class="prod-meta">
           <div class="prod-series">AM-BLA · Training / Competition · Medium Flex</div>
           <div class="prod-name">Amentum Black Panther</div>
           <div class="prod-desc">High-impact alloy for daily training in all conditions. Dual-use training and competition. Ideal for Tier-2 city academies and high-volume sessions.</div>
-          <div class="prod-footer"><span class="prod-price">from ₹8,400</span><button class="btn-buynow" onclick="event.stopPropagation();go('shop')">View in Shop →</button></div>
+          <div class="prod-footer"><span class="prod-price">from ₹8,400</span><a class="btn-buynow" href="/shop/black-panther/">View Details →</a></div>
         </div>
       </div>
     </div>
@@ -332,7 +332,7 @@
   <div class="shop-hero">
     <div class="eyebrow r">The Arsenal</div>
     <h2 data-h1 class="h1 r" style="transition-delay:.1s;font-family:'DM Serif Display',serif;line-height:.93;letter-spacing:-.035em">Every<br><em style="font-style:italic;color:var(--red)">throw</em>,<br>engineered.</h2>
-    <p class="r" style="font-size:16px;font-weight:300;color:var(--mid);max-width:560px;line-height:1.7;margin-top:16px;transition-delay:.2s">Nine Amentum javelins — pay &amp; order directly. Plus 7 international brands available on WhatsApp enquiry. Pan-India shipping.</p>
+    <p class="r" style="font-size:16px;font-weight:300;color:var(--mid);max-width:560px;line-height:1.7;margin-top:16px;transition-delay:.2s">Ten Amentum javelins — pay &amp; order directly. Plus 7 international brands available on WhatsApp enquiry. Pan-India shipping.</p>
   </div>
   <div class="shop-filters">
     <button class="fpill on" data-filter="all">All</button>
@@ -344,13 +344,13 @@
     <button class="fpill" data-filter="institutional">Institutional</button>
   </div>
   <div class="shop-grid" id="shop-grid">
-<div class="prod-card" data-cat="competition">
+<div class="prod-card" data-cat="competition" data-href="/shop/nalwa/">
       <div class="prod-img-wrap" style="background:#dff4f6;padding:0">
-        <img class="prod-img" src="/images/amentum-nalwa-700g.jpg" alt="Amentum Blue Green - The Nalwa" loading="lazy" style="object-fit:cover">
+        <a class="prod-link" href="/shop/nalwa/" aria-label="View details"><img class="prod-img" src="/images/amentum-nalwa-700g.jpg" alt="Amentum Blue Green - The Nalwa" loading="lazy" style="object-fit:cover"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-BLGR · Competition · Low Flex <span class="wa-badge">WA Cert</span></div>
-        <div class="prod-name">Amentum Blue Green - The Nalwa</div>
+        <div class="prod-name"><a href="/shop/nalwa/">Amentum Blue Green - The Nalwa</a></div>
         <div class="prod-desc">Blue-Green · World Athletics Certified. Named after legendary warrior Haqiqat Rai Nalwa. Maximum hang time, precision steel tip — the top-tier Amentum competition javelin.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -367,13 +367,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="competition">
+<div class="prod-card" data-cat="competition" data-href="/shop/chhatrapati/">
       <div class="prod-img-wrap" style="background:#fdfbfc;padding:0">
-        <img class="prod-img" src="/images/amentum-chhatrapati-600g.jpg" alt="Amentum Purple - The Chhatrapati" loading="lazy">
+        <a class="prod-link" href="/shop/chhatrapati/" aria-label="View details"><img class="prod-img" src="/images/amentum-chhatrapati-600g.jpg" alt="Amentum Purple - The Chhatrapati" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-PUO · Competition · Low Flex <span class="wa-badge">WA Cert</span></div>
-        <div class="prod-name">Amentum Purple - The Chhatrapati</div>
+        <div class="prod-name"><a href="/shop/chhatrapati/">Amentum Purple - The Chhatrapati</a></div>
         <div class="prod-desc">Purple · Named after Chhatrapati Shivaji Maharaj. Low flex elite competition javelin for throwers targeting the 60–80m range.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -390,13 +390,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="competition">
+<div class="prod-card" data-cat="competition" data-href="/shop/olympic-gold/">
       <div class="prod-img-wrap" style="background:#fef9e8">
-        <img class="prod-img" src="/images/Olympic_gold.png" alt="Amentum Olympic Gold" loading="lazy">
+        <a class="prod-link" href="/shop/olympic-gold/" aria-label="View details"><img class="prod-img" src="/images/Olympic_gold.png" alt="Amentum Olympic Gold" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-BLY · Competition · Medium / Low Flex <span class="wa-badge">WA Cert</span></div>
-        <div class="prod-name">Amentum Olympic Gold</div>
+        <div class="prod-name"><a href="/shop/olympic-gold/">Amentum Olympic Gold</a></div>
         <div class="prod-desc">Gold finish · Competition spec for women and sub-elite athletes. Medium-low flex for consistent flight. Available in three weight/range combinations.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -413,13 +413,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="training youth">
+<div class="prod-card" data-cat="training youth" data-href="/shop/black-panther/">
       <div class="prod-img-wrap" style="background:#f0f0f0">
-        <img class="prod-img" src="/images/Black_Panther.jpg" alt="Amentum Black Panther" loading="lazy">
+        <a class="prod-link" href="/shop/black-panther/" aria-label="View details"><img class="prod-img" src="/images/Black_Panther.jpg" alt="Amentum Black Panther" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-BLA · Training / Competition · Medium Flex </div>
-        <div class="prod-name">Amentum Black Panther</div>
+        <div class="prod-name"><a href="/shop/black-panther/">Amentum Black Panther</a></div>
         <div class="prod-desc">High-impact alloy for daily training in all conditions. Dual-use training and competition. Ideal for Tier-2 city academies and high-volume sessions.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -436,13 +436,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="training">
+<div class="prod-card" data-cat="training" data-href="/shop/shakti-purple/">
       <div class="prod-img-wrap" style="background:#e9e7ee;padding:0">
-        <img class="prod-img" src="/images/amentum-shakti-purple.jpg" alt="Amentum Shakti - Purple" loading="lazy" style="object-fit:cover">
+        <a class="prod-link" href="/shop/shakti-purple/" aria-label="View details"><img class="prod-img" src="/images/amentum-shakti-purple.jpg" alt="Amentum Shakti - Purple" loading="lazy" style="object-fit:cover"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-PRWH · Training · Medium Flex <span class="wa-badge">WA Cert</span></div>
-        <div class="prod-name">Amentum Shakti - Purple</div>
+        <div class="prod-name"><a href="/shop/shakti-purple/">Amentum Shakti - Purple</a></div>
         <div class="prod-desc">Two-tone purple and white · 500g · 50m range. High-visibility training javelin — easy to track in group sessions. Ideal for beginners and school-level training.</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:14px">500g / 50m — ₹7,800</div>
         <div class="prod-footer">
@@ -454,13 +454,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="training">
+<div class="prod-card" data-cat="training" data-href="/shop/shakti-red/">
       <div class="prod-img-wrap" style="background:#fff0ef;padding:0">
-        <img class="prod-img" src="/images/amentum-shakti-red.jpg" alt="Amentum Shakti - Red" loading="lazy" style="object-fit:cover">
+        <a class="prod-link" href="/shop/shakti-red/" aria-label="View details"><img class="prod-img" src="/images/amentum-shakti-red.jpg" alt="Amentum Shakti - Red" loading="lazy" style="object-fit:cover"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">Shakti Series · Training <span class="wa-badge">WA Cert</span></div>
-        <div class="prod-name">Amentum Shakti - Red</div>
+        <div class="prod-name"><a href="/shop/shakti-red/">Amentum Shakti - Red</a></div>
         <div class="prod-desc">Red and white · 500g · 60m range · World Athletics certified. Rope grip, high-visibility finish for training and competition practice.</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:14px">500g / 60m — ₹12,000</div>
         <div class="prod-footer">
@@ -472,13 +472,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="youth">
+<div class="prod-card" data-cat="youth" data-href="/shop/amentum-red/">
       <div class="prod-img-wrap" style="background:#fff0ef">
-        <img class="prod-img" src="https://static.wixstatic.com/media/a4300d_1bd34bb95e8e464b867418e26336a3b8~mv2.jpg/v1/fill/w_400,h_280/a4300d_1bd34bb95e8e464b867418e26336a3b8~mv2.jpg" alt="Amentum Red" loading="lazy">
+        <a class="prod-link" href="/shop/amentum-red/" aria-label="View details"><img class="prod-img" src="https://static.wixstatic.com/media/a4300d_1bd34bb95e8e464b867418e26336a3b8~mv2.jpg/v1/fill/w_400,h_280/a4300d_1bd34bb95e8e464b867418e26336a3b8~mv2.jpg" alt="Amentum Red" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-RED · Academy / Training · Medium Flex </div>
-        <div class="prod-name">Amentum Red</div>
+        <div class="prod-name"><a href="/shop/amentum-red/">Amentum Red</a></div>
         <div class="prod-desc">Vibrant red · 600g · High-visibility academy workhorse. Built for high-frequency training in school and academy programmes across India.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -495,13 +495,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="youth">
+<div class="prod-card" data-cat="youth" data-href="/shop/gold-kids/">
       <div class="prod-img-wrap" style="background:#fefae8">
-        <img class="prod-img" src="/images/gold_500gms.png" alt="Amentum Gold Kids" loading="lazy">
+        <a class="prod-link" href="/shop/gold-kids/" aria-label="View details"><img class="prod-img" src="/images/gold_500gms.png" alt="Amentum Gold Kids" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-GK500 · Schools / Youth · Soft Flex </div>
-        <div class="prod-name">Amentum Gold Kids</div>
+        <div class="prod-name"><a href="/shop/gold-kids/">Amentum Gold Kids</a></div>
         <div class="prod-desc">Gold finish · 500g · 50m range · Designed for school programmes and young athletes. Precision alloy for safe, effective youth biomechanics development.</div>
         <div class="variant-select-wrap">
           <span class="variant-label">Select Weight / Range</span>
@@ -518,13 +518,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="mini youth">
+<div class="prod-card" data-cat="mini youth" data-href="/shop/vayuj-400g/">
       <div class="prod-img-wrap" style="background:#edfff5">
-        <img class="prod-img" src="/images/blue_vayuj_400gm.jpg" alt="Amentum Vayuj 400g - Multi-color" loading="lazy">
+        <a class="prod-link" href="/shop/vayuj-400g/" aria-label="View details"><img class="prod-img" src="/images/blue_vayuj_400gm.jpg" alt="Amentum Vayuj 400g - Multi-color" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-VJ400 · Mini Javelin · N/A Flex </div>
-        <div class="prod-name">Amentum Vayuj 400g - Multi-color</div>
+        <div class="prod-name"><a href="/shop/vayuj-400g/">Amentum Vayuj 400g - Multi-color</a></div>
         <div class="prod-desc">Multi-color · 400g · Record Setter Series. Aerodynamic fin design with safe rubber tip. Grassroots athletes and Special Olympics programmes.</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:14px">400g · Multi-color — ₹1,298</div>
         <div class="prod-footer">
@@ -536,13 +536,13 @@
         </div>
       </div>
     </div>
-<div class="prod-card" data-cat="mini youth">
+<div class="prod-card" data-cat="mini youth" data-href="/shop/vayuj-300g/">
       <div class="prod-img-wrap" style="background:#fffde8">
-        <img class="prod-img" src="/images/gold_vayuj_300gm.jpg" alt="Amentum Vayuj 300g - The Record Setter Mini Javelin" loading="lazy">
+        <a class="prod-link" href="/shop/vayuj-300g/" aria-label="View details"><img class="prod-img" src="/images/gold_vayuj_300gm.jpg" alt="Amentum Vayuj 300g - The Record Setter Mini Javelin" loading="lazy"></a>
       </div>
       <div class="prod-meta">
         <div class="prod-series">AM-VJ300 · Mini Javelin · N/A Flex </div>
-        <div class="prod-name">Amentum Vayuj 300g - The Record Setter Mini Javelin</div>
+        <div class="prod-name"><a href="/shop/vayuj-300g/">Amentum Vayuj 300g - The Record Setter Mini Javelin</a></div>
         <div class="prod-desc">Gold · 300g · Official Special Olympics Bharat approved. Safe, fun, effective for all age groups and abilities. India's best-selling mini javelin.</div>
         <div style="font-size:12px;color:var(--dim);margin-bottom:14px">300g — ₹1,180</div>
         <div class="prod-footer">
@@ -1259,6 +1259,6 @@
   </div>
 </div>
 <div id="toast"></div>
-<script src="/js/main.js?v=aa791352"></script>
+<script src="/js/main.js?v=dba98bf3"></script>
 </body>
 </html>
