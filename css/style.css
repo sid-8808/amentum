@@ -736,3 +736,5 @@ a.btn-buynow{display:inline-block}
 .press-note{font-size:13px;color:var(--mid);max-width:340px;line-height:1.6}
 .press-card{display:flex;flex-direction:column;color:var(--ink)}
 .press-card .ins-arr{margin-top:auto;padding-top:14px}
+.press-grid{background:none;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.press-card{border:1px solid var(--border)}
