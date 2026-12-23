@@ -210,6 +210,7 @@ document.addEventListener('DOMContentLoaded',loadIntlStock);
 
 // ── Product variant data (mirrors the HTML dropdowns) ──
 const PRODUCT_VARIANTS = {
+  'inst-pack': [{label:'Starter Pack — 10 training javelins — ₹65,000', price:65000}, {label:'Academy Pack — 25 javelins (5 competition + 20 training) — ₹1,50,000', price:150000}],
   'nalwa': [{label:'700g / 80m — ₹18,000', price:18000}, {label:'800g / 90m — ₹26,000', price:26000}],
   'chhatrapati': [{label:'600g / 60m — ₹16,250', price:16250}, {label:'800g / 80m — ₹18,200', price:18200}],
   'olympic-gold': [{label:'600g / 55m — ₹13,000', price:13000}, {label:'700g / 70m — ₹14,300', price:14300}, {label:'800g / 70m — ₹14,300', price:14300}],
@@ -715,7 +716,7 @@ const KB={
   pricing:`*Exact pricing from amentums.com:*\n\n• Amentum Vayuj 300g - The Record Setter Mini Javelin 300g — ₹1,180\n• Amentum Vayuj 400g - Multi-color 400g · Multi-color — ₹1,298\n• Amentum Gold Kids 400g — ₹4,800\n• Amentum Gold Kids 500g / 50m — ₹4,900\n• Amentum Red 600g — ₹4,940\n• Amentum Red 700g — ₹5,070\n• Amentum Red 800g — ₹5,460\n• Amentum Shakti - Purple 500g / 50m — ₹7,800\n• Amentum Shakti - Red 500g / 60m — ₹12,000\n• Amentum Black Panther 600g — ₹8,400\n• Amentum Black Panther 700g — ₹8,640\n• Amentum Black Panther 800g — ₹9,000\n• Amentum Black Panther 900g — ₹11,000\n• Amentum Black Panther 1000g — ₹12,500\n• Amentum Olympic Gold 600g / 55m — ₹13,000\n• Amentum Olympic Gold 700g / 70m — ₹14,300\n• Amentum Olympic Gold 800g / 70m — ₹14,300\n• Amentum Purple - The Chhatrapati 600g / 60m — ₹16,250\n• Amentum Purple - The Chhatrapati 800g / 80m — ₹18,200\n• Amentum Blue Green - The Nalwa 700g / 80m — ₹18,000\n• Amentum Blue Green - The Nalwa 800g / 90m — ₹26,000\n\n*International brands:* WhatsApp for pricing`,
   payment:`We accept via Razorpay:\n\n💳 Credit / Debit Cards\n📱 UPI (GPay, PhonePe, Paytm)\n🏦 Net Banking\n👛 Wallets\n\nAll 100% secured by Razorpay. After payment → WhatsApp confirmation with delivery details.`,
   shipping:`Pan-India shipping on all Amentum products.\n\nDelivery: 3–7 business days. Bulk/institutional orders: dedicated logistics support.\n\n📞 +91 9827654830`,
-  bulk:`Institutional bulk packages:\n\n📦 Starter — 10 units · ₹28,000\n📦 Academy — 25 units · ₹64,000\n📦 Elite — 50 units · ₹1,18,000\n\nIncludes coach onboarding + training. Pay on the shop page or WhatsApp for custom quote.\n\n💬 wa.me/+919827654830`,
+  bulk:`Institutional bulk packages:\n\n📦 Starter — 10 units, any training javelins · ₹65,000\n📦 Academy — 25 units (5 competition + 20 training) · ₹1,50,000\n\nIncludes coach onboarding + training. Pay on the shop page or WhatsApp for custom quote.\n\n💬 wa.me/+919827654830`,
   special_olympics:`Amentum is the *Official Mini-Javelin Partner of Special Olympics India*.\n\nOur Vayuj 300g is Special Olympics Bharat approved — safe rubber tip, aerodynamic fin design.\n\nWe train coaches nationwide on Mini-Javelin systems for specially-abled athletes.`,
   contact:`📞 *+91 9827654830*\n💬 *WhatsApp:* wa.me/+919827654830\n📸 *Instagram:* @amentum.sports\n📘 *Facebook:* facebook.com/amentumsports\n▶️ *YouTube:* @amentumsports5857\n🌐 *amentums.com*`,
   team:`Co-founders:\n\n👤 *Aditya Bhargava* — Masters Biomedical Engineering, UConn USA.\n\n👤 *Siddharth Patil* — India at Asia-Pacific Tchoukball 2010. Co-founded CoachKhoj. Ex Zee TAJ TV (TEN Sports).`,
