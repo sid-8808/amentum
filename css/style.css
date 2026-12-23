@@ -728,3 +728,11 @@ a.btn-buynow{display:inline-block}
   .pd-actions .btn-buynow,.pd-actions .btn-enquire{flex:1 1 100%;text-align:center}
   .pd-specs,.pd-related{margin-top:52px}
 }
+
+/* ── HOME: AMENTUM IN THE NEWS ── */
+.press-sec[hidden]{display:none}
+.press-sec{background:var(--off)}
+.press-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:40px}
+.press-note{font-size:13px;color:var(--mid);max-width:340px;line-height:1.6}
+.press-card{display:flex;flex-direction:column;color:var(--ink)}
+.press-card .ins-arr{margin-top:auto;padding-top:14px}

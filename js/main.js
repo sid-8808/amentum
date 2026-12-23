@@ -203,6 +203,28 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('DOMContentLoaded',loadIntlStock);
 
+/* ── AMENTUM IN THE NEWS (home) — articles mentioning Amentum Sports, via /api/press ── */
+async function loadPress(){
+  const sec=document.getElementById('home-press'),grid=document.getElementById('press-grid');
+  if(!sec||!grid||location.protocol==='file:')return;
+  let list=[];
+  try{
+    const r=await fetch('/api/press/');
+    const d=await r.json();
+    list=(d&&Array.isArray(d.articles))?d.articles:[];
+  }catch(e){console.warn('Press feed unavailable:',e.message);}
+  const safe=list.filter(a=>/^https?:\/\//.test(a.url));
+  if(!safe.length){sec.hidden=true;return;}
+  const when=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});};
+  grid.innerHTML=safe.map(a=>`<a class="ins-card press-card" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="ins-cat">${escHtml(a.source)}${a.date?' · '+when(a.date):''}</div>
+      <div class="ins-t">${escHtml(a.title)}</div>
+      <span class="ins-arr">Read on ${escHtml(a.source)} ↗</span>
+    </a>`).join('');
+  sec.hidden=false;
+}
+document.addEventListener('DOMContentLoaded',loadPress);
+
 /* ── RAZORPAY PAYMENT ── */
 /* ════════════════════════════════════════════
    CHECKOUT — Product Variants, OTP, Coupon
