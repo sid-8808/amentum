@@ -37,7 +37,7 @@ const PAGES = {
   insights: {
     path: '/insights/', title: 'Javelin News & Insights | Amentum Sports',
     description: 'Javelin news and insights from India and the world: Neeraj Chopra, AFI results, technique, injury prevention and how to choose the right javelin.',
-    image: '/images/neeraj_chopra.jpg', crumb: 'Insights'
+    image: '/images/insights-90m-throw.jpg', crumb: 'Insights'
   }
 };
 
