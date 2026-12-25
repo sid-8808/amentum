@@ -11,5 +11,17 @@
       "path": "/api/keepalive/",
       "schedule": "30 2 * * *"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/arena",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/arena/",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

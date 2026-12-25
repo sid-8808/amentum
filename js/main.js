@@ -22,7 +22,10 @@ const PAGES=['home','shop','arena','insights'];
 // keep in sync with PAGES in scripts/build-pages.mjs
 const PAGE_TITLES={home:'Amentum Sports | Largest Javelin Store in Asia',shop:'Buy Javelins Online in India | Amentum Sports Shop',arena:'Athlete Arena: AFI Javelin Rankings & Leaderboard | Amentum Sports',insights:'Javelin News & Insights | Amentum Sports'};
 const pagePath=p=>p==='home'?'/':'/'+p+'/';
-function pageFromPath(path){const m=String(path).match(/^\/([a-z]+)\/?$/);return m&&PAGES.includes(m[1])?m[1]:'home';}
+// Pages hidden from visitors (links removed, address redirects home). Remove a name to bring the page back;
+// also unhide it in scripts/build-pages.mjs and vercel.json.
+const HIDDEN_PAGES=['arena'];
+function pageFromPath(path){const m=String(path).match(/^\/([a-z]+)\/?$/);return m&&PAGES.includes(m[1])&&!HIDDEN_PAGES.includes(m[1])?m[1]:'home';}
 
 // Real <a href> links (crawlable): normal click switches page instantly;
 // Ctrl/Cmd/Shift/middle-click keep the browser's open-in-new-tab behaviour.
@@ -45,7 +48,7 @@ document.addEventListener('click',e=>{
 
 function go(page,opts){
   opts=opts||{};
-  if(!PAGES.includes(page))page='home';
+  if(!PAGES.includes(page)||HIDDEN_PAGES.includes(page))page='home';
   if(!document.getElementById('page-'+page)){location.href=pagePath(page);return;}
   if(!opts.fromHistory&&location.protocol!=='file:'&&location.pathname!==pagePath(page)){
     history.pushState({page},'',pagePath(page));

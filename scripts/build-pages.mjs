@@ -32,7 +32,7 @@ const PAGES = {
   arena: {
     path: '/arena/', title: 'Athlete Arena: AFI Javelin Rankings & Leaderboard | Amentum Sports',
     description: "India's javelin Athlete Arena: live AFI national rankings for men, women, U20 and U18, the Amentum leaderboard and athlete profiles. Enroll to get listed.",
-    image: '/images/amentum_logo.png', crumb: 'Athlete Arena'
+    image: '/images/amentum_logo.png', crumb: 'Athlete Arena', hidden: true // hidden from visitors; vercel.json redirects /arena/ home
   },
   insights: {
     path: '/insights/', title: 'Javelin News & Insights | Amentum Sports',
@@ -263,6 +263,7 @@ function buildProduct(p, all) {
 const today = new Date().toISOString().slice(0, 10);
 for (const [key, p] of Object.entries(PAGES)) {
   const out = path.join(ROOT, p.path === '/' ? 'index.html' : p.path.slice(1) + 'index.html');
+  if (p.hidden) { fs.rmSync(path.dirname(out), { recursive: true, force: true }); continue; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, build(key));
 }
@@ -276,7 +277,7 @@ for (const p of CATALOG) {
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [...Object.values(PAGES).map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><changefreq>${p.path === '/arena/' ? 'daily' : 'weekly'}</changefreq><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`),
+  [...Object.values(PAGES).filter(p => !p.hidden).map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><changefreq>${p.path === '/arena/' ? 'daily' : 'weekly'}</changefreq><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`),
    ...CATALOG.map(p => `  <url><loc>${SITE}/shop/${p.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`)].join('\n') +
   `\n</urlset>\n`);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
