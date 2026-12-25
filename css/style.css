@@ -738,3 +738,8 @@ a.btn-buynow{display:inline-block}
 .press-card .ins-arr{margin-top:auto;padding-top:14px}
 .press-grid{background:none;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .press-card{border:1px solid var(--border)}
+
+/* ── HOME: PARTNER COACHES & ACADEMIES ── */
+.pc-card{cursor:default;display:flex;flex-direction:column}
+.pc-desc{font-size:13px;color:var(--mid);line-height:1.65;padding-top:12px;border-top:1px solid var(--border)}
+.pc-tag{margin-top:auto;padding-top:14px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
