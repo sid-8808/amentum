@@ -2,8 +2,8 @@
 //   /index.html, /shop/index.html, /arena/index.html, /insights/index.html
 // plus /sitemap.xml and /robots.txt.
 //
-// Source of truth is index.html (edit that; never edit the generated folders).
-// Run it after every change to index.html, css or js, and commit the output:
+// Source of truth is src/index.html (edit that; index.html and the page folders are generated).
+// Run it after every change to src/index.html, css or js, and commit the output:
 //   node scripts/build-pages.mjs
 // (Vercel serves the committed files as-is; there is no build step.)
 // Set SITE_URL when the site moves to its final domain, e.g. https://www.amentums.com
@@ -20,13 +20,13 @@ const text = h => h.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace
 
 const PAGES = {
   home: {
-    path: '/', title: 'Amentum Sports | Largest Javelin Store in Asia',
-    description: 'Amentum Sports, the largest javelin store in Asia. World Athletics certified javelins made for Indian athletes, from ₹1,180 to ₹26,000, with pan-India delivery.',
-    image: '/images/amentum_logo.png'
+    path: '/', title: 'Amentum Sports | Buy Javelins Online in India',
+    description: 'Buy javelins online from Amentum Sports, Asia\'s largest javelin store: World Athletics certified competition, training and kids javelins from ₹1,180, delivered across India.',
+    image: '/images/og-amentum.jpg'
   },
   shop: {
-    path: '/shop/', title: 'Buy Javelins Online in India | Amentum Sports Shop',
-    description: 'Buy javelins online in India: competition, training, youth and mini javelins from ₹1,180 to ₹26,000, including World Athletics certified models, with pan-India delivery.',
+    path: '/shop/', title: 'Javelin Shop: Competition, Training & Kids Javelins | Amentum',
+    description: 'Shop javelins online in India: 600g, 700g and 800g competition javelins, training, kids and mini javelins from ₹1,180 to ₹26,000, World Athletics certified models, pan-India delivery.',
     image: '/images/amentum-chhatrapati.jpg', crumb: 'Shop'
   },
   arena: {
@@ -35,14 +35,14 @@ const PAGES = {
     image: '/images/amentum_logo.png', crumb: 'Athlete Arena', hidden: true // hidden from visitors; vercel.json redirects /arena/ home
   },
   insights: {
-    path: '/insights/', title: 'Javelin News & Insights | Amentum Sports',
-    description: 'Javelin news and insights from India and the world: Neeraj Chopra, AFI results, technique, injury prevention and how to choose the right javelin.',
+    path: '/insights/', title: 'Javelin News, Records & Training Tips | Amentum Sports',
+    description: 'Indian javelin news and records, Neeraj Chopra and the next generation, throwing technique, injury prevention and how to choose the right javelin weight.',
     image: '/images/neeraj_chopra.jpg', crumb: 'Insights'
   }
 };
 
-const src = read('index.html');
-if (!src.includes('<!--SEO-->') || !src.includes('<!--/SEO-->')) throw new Error('index.html is missing the <!--SEO--> markers');
+const src = read('src/index.html');
+if (!src.includes('<!--SEO-->') || !src.includes('<!--/SEO-->')) throw new Error('src/index.html is missing the <!--SEO--> markers');
 
 // ---------- cache-busting versions for CSS/JS ----------
 const ver = f => crypto.createHash('sha1').update(read(f)).digest('hex').slice(0, 8);
@@ -53,8 +53,12 @@ const withVersions = html => html.replace(/(\/css\/style\.css|\/js\/main\.js)(\?
 const social = [...new Set([...src.matchAll(/href="(https:\/\/www\.(?:instagram|facebook|youtube)\.com\/[^"]+)"/g)].map(m => m[1]))];
 const phone = (src.match(/href="tel:([^"]+)"/) || [])[1];
 const organization = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: 'Amentum Sports', url: SITE + '/',
-  logo: abs('/images/amentum_logo.png'), sameAs: social,
+  '@context': 'https://schema.org', '@type': ['Organization', 'SportingGoodsStore'], name: 'Amentum Sports', url: SITE + '/',
+  logo: abs('/images/amentum_logo.png'), image: abs('/images/og-amentum.jpg'), sameAs: social,
+  description: "Asia's largest javelin store: competition, training and kids javelins, delivered across India.",
+  address: { '@type': 'PostalAddress', addressLocality: 'Indore', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' },
+  areaServed: 'IN', priceRange: '₹1,180 – ₹26,000',
+  ...(phone ? { telephone: phone } : {}),
   ...(phone ? { contactPoint: { '@type': 'ContactPoint', telephone: phone, contactType: 'sales', areaServed: 'IN', availableLanguage: ['en', 'hi'] } } : {})
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Amentum Sports', url: SITE + '/' };
@@ -167,6 +171,25 @@ function build(key) {
   const [a, b] = sectionBounds(html, key);
   const section = html.slice(a, b).replace(/<h2 data-h1([^>]*)>([\s\S]*?)<\/h2>/, '<h1 data-h1$1>$2</h1>');
   html = html.slice(0, a) + section + html.slice(b);
+  // Each page carries only its own content (no hidden copies of the other pages: smaller, faster, no duplicate text).
+  // Menu links to a page that isn't in this file load that page's own address (navLink / go fall back to it).
+  if (!['home', 'insights'].includes(key)) {           // article pop-ups are opened only from home and insights
+    const i = html.indexOf('<div class="article-overlay"'), j = html.indexOf('<!-- CHATBOT -->');
+    if (i < 0 || j < 0 || j < i) throw new Error('article pop-ups / CHATBOT marker not found');
+    html = html.slice(0, i) + html.slice(j);
+  }
+  for (const k of ['home', 'shop', 'arena', 'insights']) {
+    if (k === key) continue;
+    const [x, y] = sectionBounds(html, k);
+    html = html.slice(0, x) + html.slice(y + `<!-- /page-${k} -->`.length);
+  }
+  if (!/<footer>/.test(html.slice(...sectionBounds(html, key)))) {   // the shop section has no footer of its own
+    const home = src.slice(...sectionBounds(src, 'home'));
+    const footer = home.slice(home.lastIndexOf('<footer>'), home.lastIndexOf('</footer>') + 9);
+    const [, y] = sectionBounds(html, key);
+    const close = html.lastIndexOf('</div>', y);
+    html = html.slice(0, close) + footer + '\n' + html.slice(close);
+  }
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) throw new Error(`${key}: expected exactly one <h1>`);
   return withVersions(html);
 }
@@ -181,7 +204,7 @@ function productSection(p, all) {
   const gallery = [...new Set([p.img, ...p.variants.map(v => v.img), ...(GALLERY[p.slug] || [])].filter(Boolean))];
   const multi = p.variants.length > 1, v0 = p.variants[0];
   const main = v0.img || p.img;
-  const thumbs = gallery.length > 1 ? `<div class="pd-thumbs">${gallery.map((g, i) => `<button type="button" class="pd-thumb${g === main ? ' on' : ''}" data-src="${esc(g)}" onclick="pdShow(this)" aria-label="Photo ${i + 1}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+  const thumbs = gallery.length > 1 ? `<div class="pd-thumbs">${gallery.map((g, i) => `<button type="button" class="pd-thumb${g === main ? ' on' : ''}" data-src="${esc(g)}" onclick="pdShow(this)" aria-label="Photo ${i + 1}"><img src="${esc(g)}" alt="${esc(p.name)} javelin, photo ${i + 1}" loading="lazy"></button>`).join('')}</div>` : '';
   const select = multi
     ? `<label class="variant-label" for="vs-${p.id}">Select Weight / Range</label>
         <select class="variant-select pd-select" id="vs-${p.id}" onchange="updatePrice('${p.id}',this.value)">
@@ -199,7 +222,7 @@ function productSection(p, all) {
   <div class="pd-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop/">Shop</a><span>/</span><span aria-current="page">${esc(p.name)}</span></div>
   <div class="pd-grid">
     <div class="pd-gallery">
-      <div class="pd-main" style="background:${esc(p.bg)}"><img class="prod-img" src="${esc(main)}" alt="${esc(p.name)}"></div>
+      <div class="pd-main" style="background:${esc(p.bg)}"><img class="prod-img" src="${esc(main)}" alt="${esc(p.name)} javelin" width="1200" height="800"></div>
       ${thumbs}
     </div>
     <div class="pd-info">
@@ -222,18 +245,32 @@ function productSection(p, all) {
   </div>
   <div class="pd-related">
     <h2 class="pd-h2">You may also like</h2>
-    <div class="pd-rel-grid">${related.map(o => `<a class="pd-rel" href="/shop/${o.slug}/"><div class="pd-rel-img" style="background:${esc(o.bg)}"><img src="${esc(o.img)}" alt="${esc(o.name)}" loading="lazy"></div><div class="pd-rel-name">${esc(o.name)}</div><div class="pd-rel-price">${from(o)}</div></a>`).join('')}</div>
+    <div class="pd-rel-grid">${related.map(o => `<a class="pd-rel" href="/shop/${o.slug}/"><div class="pd-rel-img" style="background:${esc(o.bg)}"><img src="${esc(o.img)}" alt="${esc(o.name)} javelin" loading="lazy"></div><div class="pd-rel-name">${esc(o.name)}</div><div class="pd-rel-price">${from(o)}</div></a>`).join('')}</div>
   </div>
 </section>
 `;
+}
+
+// Search titles: short model name + what it is + weights ("Nalwa Competition Javelin 700g/800g")
+const SHORT = { nalwa: 'Nalwa', chhatrapati: 'Chhatrapati', 'olympic-gold': 'Olympic Gold', 'black-panther': 'Black Panther', 'shakti-purple': 'Shakti Purple', 'shakti-red': 'Shakti Red', 'amentum-red': 'Amentum Red', 'gold-kids': 'Gold Kids', 'vayuj-400g': 'Vayuj', 'vayuj-300g': 'Vayuj' };
+const KIND = { competition: 'Competition', training: 'Training', youth: 'Youth', mini: 'Mini' };
+function weightsOf(p) {
+  const w = [...new Set(p.variants.map(v => parseInt(v.weight)).filter(Boolean))].sort((a, b) => a - b);
+  return !w.length ? '' : w.length <= 2 ? w.map(x => x + 'g').join('/') : `${w[0]}g–${w[w.length - 1]}g`;
+}
+function searchName(p) {
+  const short = SHORT[p.slug] || p.name;
+  const cat = ['competition', 'training', 'mini', 'youth'].find(c => p.cats.includes(c));
+  const kind = cat && !/Kids|Mini/.test(short) ? KIND[cat] : '';
+  return [short, kind, 'Javelin', weightsOf(p)].filter(Boolean).join(' ');
 }
 
 function buildProduct(p, all) {
   const url = `${SITE}/shop/${p.slug}/`;
   const prices = p.variants.map(v => v.price);
   const lo = Math.min(...prices);
-  const title = `${p.name} | Buy Online in India | Amentum Sports`;
-  const description = `${p.desc} ${prices.length > 1 ? 'From ' : ''}${inr(lo)} with pan-India delivery.`.replace(/\s+/g, ' ').slice(0, 300);
+  const title = `Buy ${searchName(p)} | Amentum Sports`;
+  const description = `Buy the ${searchName(p)} by Amentum Sports online${prices.length > 1 ? ' from ' : ' at '}${inr(lo)}. ${p.desc} Pan-India delivery.`.replace(/\s+/g, ' ').slice(0, 300);
   const images = [...new Set([p.img, ...p.variants.map(v => v.img), ...(GALLERY[p.slug] || [])].filter(Boolean))].map(abs);
   const product = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: images, description: p.desc, url,
@@ -267,6 +304,30 @@ for (const [key, p] of Object.entries(PAGES)) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, build(key));
 }
+// ---------- 404 page (served by Vercel for unknown addresses) ----------
+function build404(all) {
+  let html = src.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, `<!--SEO-->
+<title>Page not found | Amentum Sports</title>
+<meta name="robots" content="noindex,follow"/>
+<!--/SEO-->`);
+  html = html.replace(/<a id="nl-(home|shop|arena|insights)"(?: class="active")?/g, (_, k) => `<a id="nl-${k}"`);
+  const home = src.slice(...between('<div id="page-home"', '<!-- /page-home -->'));
+  const footer = home.slice(home.lastIndexOf('<footer>'), home.lastIndexOf('</footer>') + 9);
+  const picks = all.slice(0, 6).map(o => `<a class="pd-rel" href="/shop/${o.slug}/"><div class="pd-rel-img" style="background:${esc(o.bg)}"><img src="${esc(o.img)}" alt="${esc(o.name)} javelin" loading="lazy"></div><div class="pd-rel-name">${esc(o.name)}</div></a>`).join('');
+  const body = `<div id="page-product" class="page on"><section class="pd-wrap">
+  <h1 class="pd-name">This page doesn't exist.</h1>
+  <p class="pd-desc">The link may be old or mistyped. Browse our javelins or go back to the home page.</p>
+  <div class="pd-actions" style="margin-bottom:56px"><a class="btn-buynow pd-buy" href="/shop/">Shop all javelins →</a><a class="btn-enquire pd-enq" href="/">Home</a></div>
+  <div class="pd-rel-grid">${picks}</div>
+</section>
+${footer}
+</div><!-- /page-product -->
+`;
+  const start = html.indexOf('<!-- HOME -->'), end = html.indexOf('<!-- CHATBOT -->');
+  html = html.slice(0, start) + body + html.slice(end);
+  return withVersions(html);
+}
+
 const CATALOG = catalog();
 const missing = CATALOG.filter(p => !p.slug || !p.id);
 if (missing.length) throw new Error('shop cards without data-href or getPrice id: ' + missing.map(p => p.name).join(', '));
@@ -275,6 +336,7 @@ for (const p of CATALOG) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, buildProduct(p, CATALOG));
 }
+fs.writeFileSync(path.join(ROOT, '404.html'), build404(CATALOG));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   [...Object.values(PAGES).filter(p => !p.hidden).map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><changefreq>${p.path === '/arena/' ? 'daily' : 'weekly'}</changefreq><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`),

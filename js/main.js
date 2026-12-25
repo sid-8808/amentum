@@ -20,7 +20,7 @@ function initReveal(){document.querySelectorAll('.r,.rs,.rfade').forEach(el=>{el
 /* ── URL routing: each page has its own address (/, /shop/, /arena/, /insights/) ── */
 const PAGES=['home','shop','arena','insights'];
 // keep in sync with PAGES in scripts/build-pages.mjs
-const PAGE_TITLES={home:'Amentum Sports | Largest Javelin Store in Asia',shop:'Buy Javelins Online in India | Amentum Sports Shop',arena:'Athlete Arena: AFI Javelin Rankings & Leaderboard | Amentum Sports',insights:'Javelin News & Insights | Amentum Sports'};
+const PAGE_TITLES={home:'Amentum Sports | Buy Javelins Online in India',shop:'Javelin Shop: Competition, Training & Kids Javelins | Amentum',arena:'Athlete Arena: AFI Javelin Rankings & Leaderboard | Amentum Sports',insights:'Javelin News, Records & Training Tips | Amentum Sports'};
 const pagePath=p=>p==='home'?'/':'/'+p+'/';
 // Pages hidden from visitors (links removed, address redirects home). Remove a name to bring the page back;
 // also unhide it in scripts/build-pages.mjs and vercel.json.
@@ -65,6 +65,11 @@ function go(page,opts){
   closeMobileNav();
 }
 // open the page named in the address bar, and follow Back/Forward
+// /insights/#<article-id> opens that article (used by links from other pages)
+document.addEventListener('DOMContentLoaded',()=>{
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(id&&/^[a-z0-9-]+$/.test(id)&&document.getElementById('art-'+id))setTimeout(()=>openArticle(id),200);
+});
 document.addEventListener('DOMContentLoaded',()=>{
   if(onProductPage())return;
   const page=pageFromPath(location.pathname);
@@ -313,7 +318,8 @@ function updateTotalDisplay(){
 }
 
 function closePayModal(){
-  document.getElementById('pay-modal').classList.remove('open');
+  const m=document.getElementById('pay-modal'); if(!m)return; // checkout lives on the shop and product pages only
+  m.classList.remove('open');
   document.body.style.overflow='';
   ['pay-fname','pay-lname','pay-phone','pay-otp','pay-email',
    'pay-address','pay-city','pay-pincode','pay-coupon'].forEach(id=>{
@@ -922,7 +928,7 @@ function buildProductCard(p){
   const variantHtml = multi
     ? `<div class="variant-select-wrap">
         <span class="variant-label">Select Weight / Range</span>
-        <select class="variant-select" id="vs-${p.id}" onchange="updatePrice('${p.id}',this.value)">
+        <select class="variant-select" id="vs-${p.id}" aria-label="Choose weight and range" onchange="updatePrice('${p.id}',this.value)">
           ${p.variants.map(v=>`<option value="${v.price}"${v.img?` data-img="${v.img}"`:''}>${v.label}</option>`).join('')}
         </select>
        </div>`
