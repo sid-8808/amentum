@@ -63,7 +63,8 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'A
 const GALLERY = {
   'chhatrapati': ['/images/amentum-chhatrapati.jpg', '/images/purple_tip.png', '/images/Purple_grip.png'],
   'olympic-gold': ['/images/olympic_gold_a.png', '/images/olympic_gold_tip.png', '/images/GOLD.jpg'],
-  'shakti-purple': ['/images/Purple_White.png', '/images/Purple_White_2.png'],
+  'nalwa': ['/images/amentum-nalwa-700g-full.jpg', '/images/amentum-nalwa-800g-full.jpg'],
+  'shakti-purple': ['/images/amentum-shakti-purple-full.jpg', '/images/amentum-shakti-purple-full-2.jpg'],
   'gold-kids': ['/images/GOLD_500_gm.png', '/images/gold_500gm_tip.png']
 };
 
