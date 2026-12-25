@@ -21,12 +21,12 @@ const text = h => h.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace
 const PAGES = {
   home: {
     path: '/', title: 'Amentum Sports | Buy Javelins Online in India',
-    description: 'Buy javelins online from Amentum Sports, Asia\'s largest javelin store: World Athletics certified competition, training and kids javelins from ₹1,180, delivered across India.',
+    description: 'Buy javelins online from Asia\'s largest javelin store: World Athletics certified competition, training and kids javelins from ₹1,180, delivered across India.',
     image: '/images/og-amentum.jpg'
   },
   shop: {
     path: '/shop/', title: 'Javelin Shop: Competition, Training & Kids Javelins | Amentum',
-    description: 'Shop javelins online in India: 600g, 700g and 800g competition javelins, training, kids and mini javelins from ₹1,180 to ₹26,000, World Athletics certified models, pan-India delivery.',
+    description: 'Shop 600g, 700g and 800g competition javelins, training, kids and mini javelins from ₹1,180 to ₹26,000, incl. World Athletics certified models. Pan-India delivery.',
     image: '/images/amentum-chhatrapati.jpg', crumb: 'Shop'
   },
   arena: {
@@ -270,7 +270,11 @@ function buildProduct(p, all) {
   const prices = p.variants.map(v => v.price);
   const lo = Math.min(...prices);
   const title = `Buy ${searchName(p)} | Amentum Sports`;
-  const description = `Buy the ${searchName(p)} by Amentum Sports online${prices.length > 1 ? ' from ' : ' at '}${inr(lo)}. ${p.desc} Pan-India delivery.`.replace(/\s+/g, ' ').slice(0, 300);
+  // ~155 characters so Google shows it whole: price + delivery first, then as much of the product blurb as fits
+  const head = `Buy the ${searchName(p)} online${prices.length > 1 ? ' from ' : ' at '}${inr(lo)}, delivered across India.`;
+  let description = head;
+  const blurb = p.desc.replace(/\s*·\s*/g, ', ').replace(/\s*—\s*/g, ': ');
+  for (const part of blurb.split(/(?<=\.)\s+/)) { const next = `${description} ${part.trim()}`; if (next.length > 160) break; description = next; }
   const images = [...new Set([p.img, ...p.variants.map(v => v.img), ...(GALLERY[p.slug] || [])].filter(Boolean))].map(abs);
   const product = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: images, description: p.desc, url,
