@@ -743,3 +743,5 @@ a.btn-buynow{display:inline-block}
 .pc-card{cursor:default;display:flex;flex-direction:column}
 .pc-desc{font-size:13px;color:var(--mid);line-height:1.65;padding-top:12px;border-top:1px solid var(--border)}
 .pc-tag{margin-top:auto;padding-top:14px;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.art-body ul{margin:0 0 18px 20px;display:grid;gap:10px}
+.art-body li{font-size:15px;color:var(--mid);line-height:1.7}
